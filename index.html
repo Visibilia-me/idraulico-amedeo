@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idraulico Amedeo Milano — Pronto Intervento e Riparazioni</title>
+    <meta name="description" content="Idraulico Amedeo a Milano. Pronto intervento, prezzi onesti e disponibilità anche nel weekend. Riparazioni, climatizzatori e ristrutturazioni.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #0A1628;
+            --bg-card: #12223a;
+            --accent: #2DD4BF; /* Turquoise */
+            --accent-hover: #24b09e;
+            --text-white: #FFFFFF;
+            --text-gray: #94A3B8;
+            --success: #22C55E;
+            --radius-lg: 20px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-name {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 20px 0;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .brand-logo {
+            background: var(--accent);
+            color: var(--bg-dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 20px;
+        }
+
+        .brand-name {
+            font-size: 24px;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 140px 0 60px;
+            background: radial-gradient(circle at top right, rgba(45, 212, 191, 0.15), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(10, 22, 40, 1), transparent 50%);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(45, 212, 191, 0.1);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border: 1px solid rgba(45, 212, 191, 0.2);
+        }
+
+        h1 {
+            font-size: clamp(48px, 10vw, 84px);
+            line-height: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-gray);
+            margin-bottom: 35px;
+            max-width: 500px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+        }
+
+        /* --- Stats Bar --- */
+        .stats-bar {
+            background: var(--bg-card);
+            padding: 30px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 40px;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-item p {
+            color: var(--text-gray);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* --- Services --- */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: var(--accent);
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+
+        /* --- Why Choose Me --- */
+        .why-me {
+            background-color: #0d1b2e;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 15px;
+        }
+
+        .feature-icon {
+            color: var(--accent);
+            font-size: 24px;
+        }
+
+        .feature-content h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            color: var(--text-white);
+        }
+
+        .feature-content p {
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+
+        /* --- Reviews --- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stars {
+            color: #FBBF24;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .review-text {
+            font-style: italic;
+            font-size: 15px;
+            margin-bottom: 20px;
+            color: var(--text-white);
+        }
+
+        .review-author {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        /* --- Contact Section --- */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .info-item {
+            margin-bottom: 30px;
+        }
+
+        .info-item h4 {
+            color: var(--accent);
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .info-link {
+            font-size: 22px;
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .hours-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-gray);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 350px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            filter: invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 40px 0 120px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        /* --- Sticky Bar --- */
+        .sticky-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 500px;
+            background: rgba(10, 22, 40, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            display: flex;
+            padding: 8px;
+            gap: 8px;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sticky-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 18px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--bg-dark);
+            font-weight: bold;
+        }
+
+        .sticky-call { background: var(--accent); }
+        .sticky-wa { background: #25D366; color: white; }
+
+        /* --- Cookie Banner --- */
+        #cookie-banner {
+            position: fixed;
+            bottom: 100px;
+            left: 20px;
+            right: 20px;
+            background: var(--bg-card);
+            padding: 15px 20px;
+            border-radius: var(--radius-sm);
+            z-index: 99;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border: 1px solid var(--accent);
+            max-width: 400px;
+        }
+
+        #cookie-banner p { font-size: 12px; }
+
+        .btn-cookie {
+            padding: 8px 15px;
+            background: var(--accent);
+            border: none;
+            color: var(--bg-dark);
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* --- Mobile Optimization --- */
+        @media (max-width: 768px) {
+            .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+            h1 { font-size: 56px; }
+            .section-title h2 { font-size: 38px; }
+            .hero { padding-top: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <a href="#" class="brand">
+                <div class="brand-logo">A</div>
+                <div class="brand-name">Idraulico Amedeo</div>
+            </a>
+            <div class="nav-contact" style="font-weight: 700; color: var(--accent);">
+                Milano · Corso S. Gottardo
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="badge">Pronto Intervento Idraulico Milano</span>
+                <h1>IL TUO IDRAULICO DI FIDUCIA A MILANO</h1>
+                <p>Interventi rapidi, prezzi onesti e disponibilità totale anche nel weekend. Risolvo i tuoi guasti con professionalità artigiana.</p>
+                <div class="btn-group">
+                    <a href="tel:+393246650404" class="btn btn-primary">📞 CHIAMA ORA</a>
+                    <a href="https://wa.me/393246650404?text=Ciao%20Amedeo,%20vorrei%20un%20preventivo" class="btn btn-outline">💬 WHATSAPP</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>5.0</h3>
+                    <p>STELLE SU GOOGLE</p>
+                </div>
+                <div class="stat-item">
+                    <h3>39+</h3>
+                    <p>RECENSIONI REALI</p>
+                </div>
+                <div class="stat-item">
+                    <h3>H24</h3>
+                    <p>SUPPORTO URGENZE</p>
+                </div>
+                <div class="stat-item">
+                    <h3>60'</h3>
+                    <p>TEMPO MEDIO ARRIVO</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="servizi">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cosa Posso Fare per Te</h2>
+                <p>Soluzioni idrauliche complete per la tua casa o il tuo ufficio.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">🚿</span>
+                    <h3>Ristrutturazione Bagno</h3>
+                    <p>Rinnovamento completo del tuo bagno, dalla demolizione alla posa dei sanitari e rubinetteria.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🛁</span>
+                    <h3>Posa Sanitari</h3>
+                    <p>Installazione professionale di WC, bidet, lavabi e box doccia con finiture impeccabili.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🔥</span>
+                    <h3>Scaldabagni</h3>
+                    <p>Installazione e manutenzione scaldabagni a gas ed elettrici per acqua calda sempre disponibile.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">❄️</span>
+                    <h3>Climatizzatori</h3>
+                    <p>Montaggio condizionatori per il tuo comfort estivo, con certificazione e prova di tenuta.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🔧</span>
+                    <h3>Guasti e Perdite</h3>
+                    <p>Ricerca perdite e riparazione tubature, scarichi intasati e rubinetti che gocciolano.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🚨</span>
+                    <h3>Pronto Intervento</h3>
+                    <p>Emergenze idrauliche risolte in tempi record. Disponibile anche sabato e domenica.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section why-me">
+        <div class="container">
+            <div class="section-title">
+                <h2>Perché Scegliermi</h2>
+                <p>Un servizio artigiano giovane, dinamico e trasparente.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <div class="feature-content">
+                        <h4>Prezzi Onesti</h4>
+                        <p>Nessuna sorpresa. Preventivi chiari e trasparenti prima di ogni intervento.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <div class="feature-content">
+                        <h4>Intervento Rapido</h4>
+                        <p>Abito e lavoro a Milano: posso raggiungerti in tempi brevissimi per le urgenze.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <div class="feature-content">
+                        <h4>Disponibilità Totale</h4>
+                        <p>Sono disponibile anche nel weekend per non lasciarti mai senza acqua o riscaldamento.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <div class="feature-content">
+                        <h4>Massima Pulizia</h4>
+                        <p>Lavoro con cura, proteggendo i tuoi spazi e lasciando tutto in ordine.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="recensioni">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cosa Dicono i Clienti</h2>
+                <p>La soddisfazione di chi mi ha già scelto è la mia migliore pubblicità.</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Ha risolto in 20 minuti un problema che un precedente idraulico non è riuscito a risolvere in 3 ore."</p>
+                    <p class="review-author">— Erica V.</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Intervenuto dopo 1 ora dalla chiamata risolvendo il problema. Persona preparata, cordiale e pulita."</p>
+                    <p class="review-author">— Loredana T.</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Veloce, professionale e gentilissimo. Prezzo super onesto e disponibilità totale."</p>
+                    <p class="review-author">— Vittorio S.</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Bravissimo e onestissimo! Ha individuato il problema e lo ha risolto durante il weekend."</p>
+                    <p class="review-author">— Andrea B.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contatti">
+        <div class="container">
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <div class="section-title" style="text-align: left;">
+                        <h2>Contattami</h2>
+                        <p>Richiedi un preventivo gratuito o un intervento urgente.</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <h4>Telefono</h4>
+                        <a href="tel:+393246650404" class="info-link">+39 324 665 0404</a>
+                    </div>
+
+                    <div class="info-item">
+                        <h4>Indirizzo</h4>
+                        <p class="info-link" style="font-size: 18px;">Corso S. Gottardo 15, 20136 Milano</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4>Orari di Lavoro</h4>
+                        <ul class="hours-list">
+                            <li><span>Lunedì - Venerdì</span> <span>08:00 - 19:00</span></li>
+                            <li><span>Sabato</span> <span>09:00 - 18:00 (Urgenze)</span></li>
+                            <li><span>Domenica</span> <span>Disponibile per Emergenze</span></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="contact-map">
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2799.0439401736785!2d9.176465376541626!3d45.45032337107374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4786c40698777995%3A0x6335f6064f7b4949!2sCorso%20San%20Gottardo%2C%2015%2C%2020136%20Milano%20MI!5e0!3m2!1sit!2sit!4v1700000000000!5m2!1sit!2sit" 
+                            style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Idraulico Amedeo di Amedeo. P.IVA in corso. <br> Corso S. Gottardo 15, Milano. Tutti i diritti riservati.</p>
+        </div>
+    </footer>
+
+    <!-- Sticky Bar -->
+    <div class="sticky-bar">
+        <a href="tel:+393246650404" class="sticky-btn sticky-call">
+            📞 CHIAMA ORA
+        </a>
+        <a href="https://wa.me/393246650404?text=Ciao%20Amedeo,%20vorrei%20un%20preventivo" target="_blank" class="sticky-btn sticky-wa">
+            💬 WHATSAPP
+        </a>
+    </div>
+
+    <!-- GDPR Banner -->
+    <div id="cookie-banner">
+        <p>Utilizziamo cookie tecnici per garantirti la migliore esperienza sul nostro sito. Continuando la navigazione accetti il loro utilizzo.</p>
+        <button class="btn-cookie" onclick="closeBanner()">ACCETTA E CHIUDI</button>
+    </div>
+
+    <script>
+        function closeBanner() {
+            document.getElementById('cookie-banner').style.display = 'none';
+            localStorage.setItem('cookieAccepted', 'true');
+        }
+
+        window.onload = function() {
+            if (localStorage.getItem('cookieAccepted') === 'true') {
+                document.getElementById('cookie-banner').style.display = 'none';
+            }
+        };
+    </script>
+
+</body>
+</html>
